@@ -169,7 +169,7 @@ model ReservationMenu {
 
   // リレーション定義
   live     Live   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
-  menu            Menu          @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  menu     Menu   @relation(fields: [menuId], references: [id], onDelete: Cascade)
 
   //重複防止
   @@unique([reservationId, menuId])

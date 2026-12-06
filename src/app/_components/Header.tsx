@@ -6,7 +6,8 @@ import { useSupabaseSession } from "../_hooks/useSupabaseSession";
 import { supabase } from "@/utils/supabase";
 import "@/app/globals.css";
 // import { HeaderLink } from "./HeaderLink";
-import { CalendarDays, CalendarPlus, CircleUser, LogOut } from "lucide-react";
+import { CalendarDays, CalendarPlus, LogOut } from "lucide-react";
+// オープン版で使用 CircleUser
 import { useState } from "react";
 
 export const Header: React.FC = () => {
@@ -47,12 +48,13 @@ export const Header: React.FC = () => {
         ))}
       </nav>
       <div className="flex flex-col gap-[50px] overflow-hidden">
-        <div className="flex items-center">
+        {/* オープン版で実装予定 */}
+        {/* <div className="flex items-center">
           <a href="/account" className="flex items-center hover:text-[#DC143C] transition-colors duration-300">
             <CircleUser size={30} className="shrink-0 mr-2" />
             <span className="whitespace-nowrap">アカウント名</span>
           </a>
-        </div>
+        </div> */}
         <button
           type="button"
           onClick={handleLogout}
