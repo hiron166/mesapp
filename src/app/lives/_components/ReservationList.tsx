@@ -1,4 +1,5 @@
 import { LiveInfoRelations } from "@/app/_types/LiveInfoRelations";
+import Link from "next/link";
 
 type ReservationListProps = {
   liveInfos: LiveInfoRelations[];
@@ -36,11 +37,16 @@ export const ReservationList = ({
       </thead>
       <tbody>
         {liveInfos.map((liveInfo) => (
-          <tr key={liveInfo.id} className="grid grid-cols-[30%_20%_50%]">
-            <td className="p-2 border-b text-center">{liveInfo.day}</td>
-            <td className="p-2 border-b text-center">{liveInfo.openTime}</td>
-            <td className="p-2 border-b text-center">{liveInfo.liveName}</td>
-          </tr>
+          <Link key={liveInfo.id} href={`/lives/${liveInfo.id}/reservations`}>
+            <tr
+              key={liveInfo.id}
+              className="grid grid-cols-[30%_20%_50%] hover:bg-[#e64f64]/30 transition-colors duration-300 cursor-pointer"
+            >
+              <td className="p-2 border-b text-center">{liveInfo.day}</td>
+              <td className="p-2 border-b text-center">{liveInfo.openTime}</td>
+              <td className="p-2 border-b text-center">{liveInfo.liveName}</td>
+            </tr>
+          </Link>
         ))}
       </tbody>
     </table>
